@@ -285,6 +285,9 @@ describe('Física · eventos, determinismo y rendimiento', () => {
     for (let frame = 0; frame < frames; frame++) for (let s = 0; s < 4; s++) physics.step();
     const perFrame = (performance.now() - start) / frames;
     expect(physics.activeCoins).toBe(10);
-    expect(perFrame).toBeLessThan(2);
+    // 2 ms por cuadro en una PC de desarrollo. Los runners de CI comparten CPU y son 2 a 3 veces más lentos:
+    // ahí el umbral solo detecta regresiones grandes, no mide el rendimiento real.
+    const budgetMs = process.env.CI ? 8 : 2;
+    expect(perFrame).toBeLessThan(budgetMs);
   });
 });
