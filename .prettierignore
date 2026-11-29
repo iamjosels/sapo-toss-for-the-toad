@@ -1,0 +1,7 @@
+dist
+dist-offline
+coverage
+node_modules
+docs
+_sync
+_to_delete

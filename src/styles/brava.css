@@ -1,0 +1,166 @@
+/* Noche brava: la interfaz se viste de fiesta mientras dura la noche (body[data-stakes='brava']). Las reglas de lectura
+   no cambian: el puntaje sigue amarillo, los valores siguen en sus etiquetas y nada depende solo del color. Cambian el
+   fondo de los paneles (violeta), los bordes (una franja de neón que corre) y aparecen stickers de "Noche brava". */
+
+body[data-stakes='brava'] {
+  --panel: rgba(32, 12, 40, 0.9);
+}
+
+/* ------------------------------------------------------------------ HUD */
+body[data-stakes='brava'] .hud__panel {
+  box-shadow:
+    5px 5px 0 #000,
+    0 0 22px rgba(255, 46, 136, 0.22);
+}
+body[data-stakes='brava'] .hud__panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--c-magenta),
+    var(--c-violet),
+    var(--c-cyan),
+    var(--c-yellow),
+    var(--c-magenta)
+  );
+  background-size: 200% 100%;
+  animation: brava-run 2.6s linear infinite;
+}
+/* El cartel de la mesa lleva su sticker de la noche. */
+body[data-stakes='brava'] .hud__panel--table::after {
+  content: 'Noche brava';
+  position: absolute;
+  left: -16px;
+  bottom: -15px;
+  padding: 4px 10px 3px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #15110c;
+  background: var(--c-magenta);
+  box-shadow: 3px 3px 0 #000;
+  transform: rotate(-5deg);
+}
+body[data-stakes='brava'] .hud__progress-fill {
+  background: linear-gradient(90deg, var(--c-magenta), var(--c-violet), var(--c-cyan));
+}
+
+/* ------------------------------------------------------------------ cortina y tarjeta del barrio */
+.curtain[data-stakes='brava'] .curtain__band--orange {
+  background-color: var(--c-violet);
+}
+.curtain[data-stakes='brava'] .curtain__band {
+  /* Lunares de confeti sobre cada franja. */
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.38) 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(21, 17, 12, 0.22) 0 2px, transparent 2.5px);
+  background-size:
+    26px 26px,
+    34px 34px;
+  background-position:
+    0 0,
+    13px 17px;
+}
+.curtain[data-stakes='brava'] .curtain__card {
+  background: radial-gradient(ellipse at 50% 50%, rgba(32, 12, 40, 0.94) 0 36%, rgba(32, 12, 40, 0) 64%);
+}
+/* Banderines sobre el nombre del barrio. */
+.curtain[data-stakes='brava'] .curtain__kicker::before {
+  content: '';
+  display: block;
+  width: min(520px, 70vw);
+  height: 22px;
+  margin: 0 auto 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-magenta) 0 26px,
+    var(--c-yellow) 26px 52px,
+    var(--c-cyan) 52px 78px,
+    var(--c-violet) 78px 104px,
+    var(--c-orange) 104px 130px
+  );
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 26px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 26px 100%;
+}
+.curtain[data-stakes='brava'] .curtain__name {
+  background: linear-gradient(180deg, var(--c-yellow) 0%, var(--c-magenta) 55%, var(--c-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ------------------------------------------------------------------ La Cantina y las pantallas de la noche */
+body[data-stakes='brava'] .screen--cantina {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 46, 136, 0.26), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(25, 211, 197, 0.12), transparent 50%),
+    linear-gradient(180deg, rgba(30, 10, 36, 0.8), rgba(20, 8, 26, 0.94));
+}
+body[data-stakes='brava'] .cantina__sign {
+  position: relative;
+}
+body[data-stakes='brava'] .cantina__sign::after,
+body[data-stakes='brava'] .screen--summary .chicha::after {
+  content: 'Brava';
+  position: absolute;
+  right: -18px;
+  top: -10px;
+  padding: 4px 10px 3px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #15110c;
+  background: var(--c-magenta);
+  -webkit-text-fill-color: #15110c;
+  box-shadow: 3px 3px 0 #000;
+  transform: rotate(6deg);
+}
+body[data-stakes='brava'] .cantina__visit,
+body[data-stakes='brava'] .panel__kicker {
+  color: var(--c-magenta);
+}
+body[data-stakes='brava'] .screen--pause,
+body[data-stakes='brava'] .screen--boss,
+body[data-stakes='brava'] .screen--summary {
+  background-color: rgba(30, 10, 36, 0.55);
+}
+body[data-stakes='brava'] .panel {
+  box-shadow:
+    8px 8px 0 #000,
+    0 0 0 2px rgba(179, 107, 255, 0.35);
+}
+
+/* ------------------------------------------------------------------ título: vista previa de la fiesta */
+.screen--title.is-brava-preview .title__logo .chicha {
+  background: linear-gradient(180deg, var(--c-yellow) 0%, var(--c-magenta) 55%, var(--c-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.screen--title.is-brava-preview .title__subtitle {
+  color: var(--c-magenta);
+}
+.screen--title.is-brava-preview .title__marquee {
+  color: #15110c;
+  background: var(--c-magenta);
+}
+
+@keyframes brava-run {
+  to {
+    background-position: -200% 0;
+  }
+}
+body.no-flashes[data-stakes='brava'] .hud__panel::before {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-stakes='brava'] .hud__panel::before {
+    animation: none;
+  }
+}

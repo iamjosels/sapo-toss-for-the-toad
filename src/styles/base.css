@@ -1,0 +1,114 @@
+:root {
+  --c-night: #15110c;
+  --c-night-2: #231c14;
+  --c-night-3: #3a3026;
+  --c-wood: #6b4226;
+  --c-bronze: #a86c2e;
+  --c-bronze-hi: #e7b566;
+  --c-green: #2e7a4c;
+  --c-cream: #f4eee3;
+  --c-muted: #a79e8e;
+  --c-magenta: #ff2e88;
+  --c-orange: #ff8a1f;
+  --c-yellow: #ffe14d;
+  --c-cyan: #19d3c5;
+  /* Violeta de la fiesta: solo en la Noche brava. */
+  --c-violet: #b36bff;
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-head: 'Bricolage Grotesque Variable', 'Segoe UI', sans-serif;
+  --font-body: 'Inter Tight Variable', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Barras de desplazamiento con la paleta del juego: finas, oscuras y con el pulgar de bronce, en vez de la barra gris
+   del sistema. Solo aparecen donde de verdad hace falta (el manual en pantallas bajas): Tu mesa y Desbloqueables
+   están armadas para caber sin desplazarse. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-bronze) rgba(244, 238, 227, 0.06);
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-night);
+  color: var(--c-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#ui .interactive,
+#ui button,
+#ui input,
+#ui [data-interactive] {
+  pointer-events: auto;
+}
+
+/* ------------------------------------------------------------------ etiquetas de valores (capa nativa) */
+.table-labels {
+  position: absolute;
+  inset: 0;
+}
+
+.table-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1px 6px 0;
+  font-family: var(--font-display);
+  font-size: clamp(11px, 1.15vw, 18px);
+  letter-spacing: 0.02em;
+  color: var(--c-cream);
+  background: rgba(21, 17, 12, 0.78);
+  border: 1px solid var(--c-bronze);
+  border-radius: 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.table-label--toad {
+  color: var(--c-yellow);
+  border-color: var(--c-yellow);
+}
+
+.table-label--bridge,
+.table-label--butterfly {
+  border-color: var(--c-cyan);
+}
+
+.table-label--purchased {
+  border-color: var(--c-magenta);
+}
+
+/* Lo oculto se oculta siempre. Varias piezas tenían su propia regla para [hidden], pero los botones no: el de la
+   Noche brava seguía visible aunque estuviera cerrada, y al tocarlo no pasaba nada. */
+[hidden] {
+  display: none !important;
+}

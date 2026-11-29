@@ -1,0 +1,20 @@
+{
+ "runs": 3000,
+ "winRates": {
+  "Noche normal, sin desbloqueos": {
+   "Novato": 0.007333333333333333,
+   "Promedio": 0.10366666666666667,
+   "Experto": 0.687
+  },
+  "Noche normal, todo desbloqueado": {
+   "Novato": 0.015666666666666666,
+   "Promedio": 0.16033333333333333,
+   "Experto": 0.767
+  },
+  "Noche brava, todo desbloqueado": {
+   "Novato": 0.0003333333333333333,
+   "Promedio": 0.02666666666666667,
+   "Experto": 0.49933333333333335
+  }
+ }
+}
